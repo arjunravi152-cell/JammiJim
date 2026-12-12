@@ -293,8 +293,8 @@ const R=(a,b)=>a+Math.random()*(b-a);
 /* phone notifications via ntfy.sh, only on the live Vercel site */
 const NTFY='https://ntfy.sh/jammijim-e9a0ee4ca2ca';
 function devName(){const u=navigator.userAgent;let d=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?'Android':/Macintosh/.test(u)?'Mac':/Windows/.test(u)?'Windows PC':'device';const a=/Instagram/.test(u)?' (Instagram)':/FBAN|FBAV/.test(u)?' (Facebook)':/WhatsApp/.test(u)?' (WhatsApp)':/CriOS|Chrome/.test(u)?' (Chrome)':/Safari/.test(u)?' (Safari)':'';return d+a}
-const VID=Math.random().toString(36).slice(2,6).toUpperCase();
-function notify(msg,tags){if(!/vercel\.app$/.test(location.hostname))return;const body=msg+' · '+devName()+' · visitor '+VID;const u='/p?title=jammijim&tags='+encodeURIComponent(tags||'heart')+'&message='+encodeURIComponent(body)+'&t='+Date.now();try{fetch(u,{keepalive:true,cache:'no-store'}).catch(()=>{const im=new Image();im.src=u})}catch(e){try{const im=new Image();im.src=u}catch(_){}}}
+let VID=Math.random().toString(36).slice(2,6).toUpperCase(),VN=1;try{const v=localStorage.getItem('jj_vid');if(v)VID=v;else localStorage.setItem('jj_vid',VID);VN=(+localStorage.getItem('jj_n')||0)+1;localStorage.setItem('jj_n',String(VN))}catch(e){}
+function notify(msg,tags){if(!/vercel\.app$/.test(location.hostname))return;const body=msg+' · '+devName()+' · visitor '+VID+' · visit '+VN;const u='/p?title=jammijim&tags='+encodeURIComponent(tags||'heart')+'&message='+encodeURIComponent(body)+'&t='+Date.now();try{fetch(u,{keepalive:true,cache:'no-store'}).catch(()=>{const im=new Image();im.src=u})}catch(e){try{const im=new Image();im.src=u}catch(_){}}}
 notify('The page was just opened','eyes');
 
 /* ================= FLOWERS (drawn once, used as images) ================= */
